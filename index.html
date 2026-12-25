@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d0e10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Terminus 3D - build a space program, fly real orbits, build a station and reach the planets.">
+<title>Terminus 3D</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="splash"><img src="icons/icon-192.png" alt=""><b>TERMINUS 3D</b><span><i></i></span></div>
+<div id="app">
+  <header id="top">
+    <div class="res" id="r-metal"><div class="k">Metal</div><div class="t"><b class="v">0</b><small class="cap"></small></div><div class="rate"></div></div>
+    <div class="res" id="r-fuel"><div class="k">Fuel</div><div class="t"><b class="v">0</b><small class="cap"></small></div><div class="rate"></div></div>
+    <div class="res" id="r-sci"><div class="k">Science</div><div class="t"><b class="v">0</b><small class="cap"></small></div><div class="rate"></div></div>
+      <div class="res" id="r-he3" hidden><div class="k">He-3</div><div class="t"><b class="v">0</b><small class="cap"></small></div><div class="rate"></div></div>
+    <div class="res" id="r-pw"><div class="k">Power</div><div class="t"><b class="v">0</b><small class="cap"></small></div><div class="rate"></div></div>
+    <button id="btn-report" aria-label="Report a bug or idea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/></svg></button>
+    <button id="btn-menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+  </header>
+  <div id="top2" hidden></div>
+  <div id="goalbar"><span class="gl">MISSION</span><span class="gt"></span><span class="gr"></span><span class="gp"><i></i></span></div>
+  <div id="stage">
+    <div id="main">
+      <canvas id="cv"></canvas>
+      <div id="hud" hidden>
+        <div class="hrow">
+          <button id="hud-name" class="hb"></button>
+          <span class="sp"></span>
+          <button id="hud-warp-dn" class="hb sq" aria-label="Slower"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+          <button id="hud-warp" class="hw">1×</button>
+          <button id="hud-warp-up" class="hb sq" aria-label="Faster"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+        </div>
+        <div id="hud-tel"></div>
+        <div class="hcol">
+          <button id="hud-cam" class="hb">MAP</button>
+          <button id="hud-focus" class="hb sq" aria-label="Focus vessel"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3"/></svg></button>
+          <button id="hud-sys" class="hb sq" aria-label="Solar system"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="1.6"/><ellipse cx="8" cy="8" rx="6.5" ry="6.5"/></svg></button>
+        </div>
+      </div>
+      <div id="hud-wait" hidden><canvas></canvas><div><b></b><small></small><div class="progress"><i></i></div></div></div>
+      <div id="hud-count" hidden></div>
+      <button id="hud-stage" hidden><span>STAGE</span><small>tap to separate</small></button>
+      <button id="fleetbtn" aria-label="Fleet"><svg viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h8"/></svg><span>FLEET</span><b id="fleetn"></b></button>
+      <div id="toast"></div>
+    </div>
+    <section id="panel"></section>
+    <div id="page" hidden></div>
+  </div>
+  <nav id="tabs">
+    <button data-tab="base"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V10l5-3v13M10 20V5l9 4v11M14 12h2M14 15h2"/></svg>Base</button>
+    <button data-tab="launch"><svg viewBox="0 0 24 24"><path d="M12 3c2.5 2 3.5 5 3.5 8v6h-7v-6c0-3 1-6 3.5-8zM8.5 14 6 17v3h2.5M15.5 14l2.5 3v3h-2.5M10.5 20h3"/></svg>Launch</button>
+    <button data-tab="flight"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9.5" ry="5" transform="rotate(-20 12 12)"/><circle cx="12" cy="12" r="2.4"/><circle cx="19.6" cy="8.6" r="1.1" fill="currentColor"/></svg>Flight</button>
+    <button data-tab="tech"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9"/></svg>Research</button>
+    <button data-tab="goals"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Missions</button>
+  </nav>
+</div>
+<div id="modal" hidden><div class="mbox"><div class="grab" aria-hidden="true"></div><h2 id="modal-title"></h2><div id="modal-body"></div><div id="modal-btns"></div></div></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
