@@ -1319,10 +1319,10 @@ SP.preload(first, f => { const b = splash && splash.querySelector('i'); if (b) b
 // copy of it. The original's save is only read, never changed, and from then on the two games have nothing in common.
 function offerCopy() {
   try {
-    const K = St.SAVE_KEY + '.asked'; if (/[?&]sandbox/.test(location.search) || localStorage.getItem(K)) return; localStorage.setItem(K, '1');
+    const K = St.SAVE_KEY + '.asked'; if (/[?&]sandbox/.test(location.search) || localStorage.getItem(K)) return; const done = () => localStorage.setItem(K, '1');
     const raw = localStorage.getItem(St.ORIGINAL_KEY); if (!raw || !JSON.parse(raw)) return;
     UI.modal('Bring your progress?', 'You have a game in the original Terminus on this device. Terminus 3D can start from a copy of it. The original stays exactly as it is, and the two games are separate after this.', [
-      { label: 'Start new' }, { label: 'Copy my progress', cls: 'primary', fn: () => { St.pauseSaving(true); localStorage.setItem(St.SAVE_KEY, raw); location.reload(); } }]);
+      { label: 'Copy my progress', fn: () => { done(); St.pauseSaving(true); localStorage.setItem(St.SAVE_KEY, raw); location.reload(); } }, { label: 'Start new', cls: 'ghost', fn: done }]);
   } catch (e) { /* no storage */ }
 }
 Rn.prewarmTextures();   // for testing

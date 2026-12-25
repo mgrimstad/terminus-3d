@@ -1,6 +1,6 @@
 // Terminus 3D — static game data: solar system, parts, buildings, research, missions.
 // Scale is KSP-like (small planets) so orbits take minutes, not hours.
-export const VERSION = '3D 1.0.0';
+export const VERSION = '3D 1.0.1';
 export const G0 = 9.80665;
 
 // a = orbit radius around parent (m), phase = starting angle (rad), R = radius (m), mu = GM (m^3/s^2),

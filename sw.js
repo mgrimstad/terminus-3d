@@ -2,7 +2,7 @@
 // cache: every game on this address shares that cache, and the original Terminus clears it whenever it updates.
 // The game's code is network-first, so an update shows on the next open. Pictures are kept once and reused: their
 // address changes when they do. Bump VERSION whenever files change.
-const VERSION = 'terminus3d-1';
+const VERSION = 'terminus3d-2';
 const ASSETS = [
   './', 'index.html', 'style.css', 'manifest.webmanifest',
   'js/main.js', 'js/app.js', 'js/audio.js', 'js/data.js', 'js/orbit.js', 'js/vessel.js', 'js/state.js', 'js/render.js', 'js/art.js', 'js/launchers.js', 'js/ui.js', 'js/report.js', 'js/runs.js', 'js/art2.js', 'js/depot.js', 'js/sprites.js', 'art/manifest.js', 'dev/kit.js', 'dev/designs/buildings.js', 'dev/designs/buildings3.js', 'dev/designs/power9.js', 'dev/designs/craft.js', 'dev/designs/ark3.js', 'dev/designs/colony7.js', 'dev/designs/colonylvl.js', 'dev/designs/orbitlvl.js', 'dev/designs/colony.js', 'dev/designs/orbital3.js',
